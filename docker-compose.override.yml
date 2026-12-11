@@ -1,0 +1,19 @@
+services:
+  odoo:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8069:8069"
+    volumes:
+      - .:/opt/odoo
+      - odoo-data:/var/lib/odoo
+    command: >
+      python odoo-bin.py -d ttdn_odoo20
+      --db_host=postgres --db_port=5432 --db_user=odoo --db_password=odoo
+      --addons-path=/opt/odoo/odoo/addons,/opt/odoo/addons
+      --data-dir=/var/lib/odoo --http-interface=0.0.0.0
+
+volumes:
+  odoo-data:
